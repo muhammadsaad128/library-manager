@@ -52,6 +52,34 @@ void displayBooks() {
     }
 }
 
+void searchBook() {
+    int id;
+
+    cout << "Enter Book ID to search: ";
+    cin >> id;
+
+    if (id <= 0) {
+        cout << "Book ID must be positive!\n";
+        return;
+    }
+
+    for (const Book& b : books) {
+        if (b.id == id) {
+            cout << "\nBook Found!\n";
+            cout << "ID: " << b.id << endl;
+            cout << "Title: " << b.title << endl;
+            cout << "Author: " << b.author << endl;
+            cout << "Status: "
+                 << (b.available ? "Available" : "Issued")
+                 << endl;
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+
 int main() {
     int choice;
 
@@ -59,6 +87,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+        cout << "3. Search Book by ID\n";
         cout << "0. Exit\n";
         cout << "Enter choice: ";
 
@@ -76,6 +105,9 @@ int main() {
 
             case 2:
                 displayBooks();
+                break;
+            case 3:
+                searchBook();
                 break;
 
             case 0:
