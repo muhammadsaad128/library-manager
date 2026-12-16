@@ -56,7 +56,12 @@ void searchBook() {
     int id;
 
     cout << "Enter Book ID to search: ";
-    cin >> id;
+    if (!(cin >> id)) {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Invalid Book ID!\n";
+    return;
+}
 
     if (id <= 0) {
         cout << "Book ID must be positive!\n";
